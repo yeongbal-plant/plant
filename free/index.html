@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>작년 입결로 보는 내 위치 · 영어발전소</title>
-<meta name="description" content="내신 평균과 모의 등급을 넣으면 작년(2026학년도) 입결과 비교한 위치와 2028 수능최저 기준을 보여 줘요. 합격 예측이 아니에요. 가입 없음 · 저장 안 함.">
+<meta name="description" content="내신 평균과 모의 등급을 넣으면 작년(2026학년도) 입결과 비교한 위치와 2028 수능최저 기준을 보여 줘요. 합격 예측이 아니에요. PLAN·T 무료 회원 화면 · 성적은 저장 안 함.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.gstatic.com https://www.google.com; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com; frame-src https://www.google.com; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -346,8 +346,8 @@ function render() {
   ${R.mn ? `<div class="grp"><h3>수능최저 (2028 · 학생부 교과) · 맞는 대학 ${minU.length}곳</h3><p>최저 기준만 본 결과예요 · 내신 · 서류는 따로${near ? ` · 1등급만 더 올리면 맞는 전형 ${near}개 더` : ''}${undec ? ` · 탐구 · 한국사를 넣으면 ${undec}개 더 판정` : ''}</p><ul class="u" data-g="min">${minU.slice(0, 5).map(u => `<li tabindex="-1"><span class="pill p적정">충족</span><span class="nm"><b>${esc(u)}</b><span>${esc(cut(minOk.filter(x => x.r[0] === u).map(x => x.r[3]).join(' · '), 40))}</span></span><span class="gap"></span></li>`).join('')}</ul>${minU.length > 5 ? `<button class="more" type="button" data-more="min" data-n="5">더 보기 (${Math.min(minU.length - 5, STEP)}곳 더 · 모두 ${minU.length}곳)</button>` : ''}</div>` : ''}
   ${R.g['무리'].length || R.g['참고'].length ? `<p class="note" style="margin-top:14px">${R.g['무리'].length ? `지금은 어려운 학과 ${R.g['무리'].length}개` : ''}${R.g['무리'].length && R.g['참고'].length ? ' · ' : ''}${R.g['참고'].length ? `작년 자료가 적은 학과(경쟁률 없음 · 미달 · 모집 2명 이하) ${R.g['참고'].length}개` : ''}는 상담에서 같이 봐요.</p>` : ''}
   </section>
-  <section class="lock" aria-labelledby="lT"><h2 id="lT">왜 · 얼마나 · 어떻게는 영발 상담에서</h2><div class="tease">${tease}</div><ul><li>고교 유형별로 먼저 볼 전형</li><li>과목별 주당 공부 시간 · 시기별 계획</li><li>지금 수준에 맞는 교재 · 인강 순서</li><li>학생부 종합 · 정시 위치</li></ul>
-  ${CONSULT.plant ? `<button class="btn y" type="button" data-plantconsult>상담 신청</button><div class="note" style="color:#E3E8F2;margin-top:8px">가입할 때 넣은 이름 · 연락처로 학원이 연락드려요 · 성적은 담기지 않아요</div>` : CONSULT.href ? `<a class="btn y" href="${esc(CONSULT.href)}" rel="noopener">${esc(CONSULT.label || '상담 신청')}</a><div class="note" style="color:#E3E8F2;margin-top:8px">상담 신청에는 성적이 담기지 않아요</div>` : `<button class="btn y" type="button" disabled>상담 연락처 준비 중</button>`}</section>`;
+  <section class="lock" aria-labelledby="lT"><h2 id="lT">${CONSULT.plant ? '더 자세한 계획이 필요하면' : '왜 · 얼마나 · 어떻게는 영발 상담에서'}</h2><div class="tease">${tease}</div><ul><li>고교 유형별로 먼저 볼 전형</li><li>과목별 주당 공부 시간 · 시기별 계획</li><li>지금 수준에 맞는 교재 · 인강 순서</li><li>학생부 종합 · 정시 위치</li></ul>
+  ${CONSULT.plant ? `<button class="btn y" type="button" data-plantconsult>상담 신청</button><div class="note" style="color:#E3E8F2;margin-top:8px">누르면 가입할 때 넣은 이름 · 휴대폰 번호로 영어발전소가 전화드려요 · 성적은 담기지 않아요</div>` : CONSULT.href ? `<a class="btn y" href="${esc(CONSULT.href)}" rel="noopener">${esc(CONSULT.label || '상담 신청')}</a><div class="note" style="color:#E3E8F2;margin-top:8px">상담 신청에는 성적이 담기지 않아요</div>` : `<button class="btn y" type="button" disabled>상담 연락처 준비 중</button>`}</section>`;
   { /* PRD81 ① 학원에 가져가기 · 폰 안에서만 만든 글 · 서버로 안 감 · 카톡에 붙여도 안 깨지게 영문 · 숫자 · - 만 */
     const TR = ['인문', '사회', '교육', '자연', '공학', '의약', '예체능'], GR = { '예비고1': 0, '고1': 1, '고2': 2 };
     const code = 'YB1-G' + GR[inp.grade] + '-T' + TR.indexOf(inp.track) + '-' + inp.avg.toFixed(2) + '-' + ['K', 'M', 'E', 'SO', 'SC', 'H'].filter(k => inp.mock[k]).map(k => k + inp.mock[k]).join('');
@@ -388,39 +388,49 @@ else boot(LITE);
 /* PLAN·T 무료 회원 화면 · PRD108 ③ · PLAN·T 빌드(build.py)가 free/index.html 끝에 붙임
    PLAN·T에서 가입한 무료 회원(g-휴대폰 계정)만 · 자료는 서버 free/v1(원장이 올림) · 성적은 이 화면 안에서만 계산 · 상담 신청은 운영 도구 온라인 신청으로 */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getAuth, onAuthStateChanged, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const $ = s => document.querySelector(s);
 const app = initializeApp(GATE.fb), auth = getAuth(app), db = getFirestore(app);
 const isGuest = e => /^g-\d{10,11}@stu\.yeongbal-plant\.app$/.test(e || '');
 const home = '../?m=stu';
-let ME = null;
+let ME = null, U = null;
 $('#privLead').textContent = 'PLAN·T 무료 회원 화면 · 넣은 성적은 이 화면 안에서만 계산하고 서버로 보내거나 저장하지 않아요';
+$('#privFoot').textContent = '개인정보 · 가입 정보(이름 · 휴대폰 번호 · 학년 · 희망 계열)는 회원 확인과, 연락에 동의한 경우 상담 연락에만 써요 · 맨 위 「탈퇴」를 누르면 바로 지워요 · 성적은 이 화면 안에서만 계산하고 서버로 보내지 않아요.'; /* 신청제 무료판 문구(입장 코드 · 6개월) 대신 (레드팀 고객 5) */
+const GR = { 중2: '예비고1', 중3: '예비고1', 고1: '고1', 고2: '고2', 고3: '고2' };
 const kday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
 onAuthStateChanged(auth, async u => {
   if (!u || !isGuest(u.email)) { location.replace(home); return; }
   let m; try { m = await getDoc(doc(db, 'members', u.email)); } catch (e) { $('#gateWait').textContent = '연결이 안 돼요 · 인터넷을 확인하고 새로고침해 주세요'; return; }
-  if (!m.exists() || m.data().kind !== 'guest') { try { await signOut(auth); } catch (e) { } location.replace(home); return; }
-  ME = m.data();
+  if (!m.exists() || m.data().kind !== 'guest') { try { await signOut(auth); } catch (e) { } location.replace(home + '&join=1&re=1'); return; } /* 계정만 있고 가입 정보가 없으면 가입 칸으로 (레드팀 기능 2) */
+  ME = m.data(); U = u;
   const bar = document.createElement('div'); bar.className = 'note'; bar.style.cssText = 'display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 10px';
-  bar.innerHTML = '<span></span><button type="button" id="plOut" style="min-height:36px;padding:4px 12px;background:none;border:1px solid currentColor;border-radius:8px;color:inherit;font:inherit;cursor:pointer">로그아웃</button>';
+  const bs = 'min-height:36px;padding:4px 12px;background:none;border:1px solid currentColor;border-radius:8px;color:inherit;font:inherit;cursor:pointer';
+  bar.innerHTML = '<span></span><span style="display:flex;gap:6px"><button type="button" id="plBye" style="' + bs + '">탈퇴</button><button type="button" id="plOut" style="' + bs + '">로그아웃</button></span>';
   bar.firstChild.textContent = (ME.name || '') + ' · PLAN·T 무료 회원';
   const main = document.querySelector('main') || document.body; main.insertBefore(bar, main.firstChild);
   $('#plOut').onclick = async () => { try { await signOut(auth); } catch (e) { } location.replace(home); };
-  try { const d = await getDoc(doc(db, 'free', 'v1')); if (!d.exists()) throw new Error('none'); window.__liteBoot(JSON.parse(d.data().j)); }
+  $('#plBye').onclick = async () => { /* 탈퇴 · 상담 신청 줄 → 가입 정보 → 로그인 계정 순서로 지움 (레드팀 고객 3 · 보안 7) */
+    if (!confirm('탈퇴할까요? 가입 정보와 상담 신청을 지우고 되돌릴 수 없어요')) return;
+    const b = $('#plBye'); b.disabled = true; b.textContent = '지우는 중…';
+    try { await deleteDoc(doc(db, 'crm/yb/inbox', U.email.split('@')[0])); } catch (e) { }
+    try { await deleteDoc(doc(db, 'members', U.email)); } catch (e) { b.disabled = false; b.textContent = '탈퇴 · 다시 눌러 주세요'; return; }
+    try { await deleteUser(U); } catch (e) { }
+    try { await signOut(auth); } catch (e) { } location.replace(home + '&bye=1'); };
+  try { const d = await getDoc(doc(db, 'free', 'v1')); if (!d.exists()) throw new Error('none'); window.__liteBoot(JSON.parse(d.data().j)); const g = document.querySelector('#grade [data-v="' + (GR[ME.grade] || '') + '"]'); if (g) g.click(); } /* 가입 학년에 맞춰 학년 칸을 미리 고름 (사용성 12-13) */
   catch (e) { $('#gateWait').textContent = '무료 화면 자료를 준비 중이에요 · 조금 뒤 다시 열어 주세요'; }
 });
 
 document.addEventListener('click', async e => {
   const b = e.target.closest ? e.target.closest('[data-plantconsult]') : null; if (!b || !ME || b.disabled) return;
   b.disabled = true; b.textContent = '보내는 중…';
-  const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const id = U.email.split('@')[0]; /* 한 사람 한 줄 · 탈퇴할 때 본인이 지움 */
   try {
-    await setDoc(doc(db, 'crm/yb/inbox', id), { type: 'consult', name: String(ME.name || '').slice(0, 20), school: '', phone: String(ME.phone || ''), who: '학생', src: 'PLAN·T 무료 화면', via: 'PLAN·T', want: ('상담 신청 · ' + (ME.grade || '') + ' ' + (ME.track || '')).slice(0, 200), note: '', agree: true, d: kday(), at: Date.now(), _at: Date.now() });
+    await setDoc(doc(db, 'crm/yb/inbox', id), { type: 'consult', name: String(ME.name || '').slice(0, 20), school: '', phone: String(ME.phone || ''), who: '학생', src: 'PLAN·T 무료 화면', via: 'PLAN·T', want: ('상담 신청 · ' + (ME.grade || '') + ' ' + (ME.track || '')).slice(0, 200), note: '상담 신청 버튼으로 연락 동의 · 휴대폰 번호 확인 전', agree: true, d: kday(), at: Date.now(), _at: Date.now() });
     b.textContent = '신청했어요 · 학원에서 연락드려요';
-  } catch (x) { b.disabled = false; b.textContent = '다시 눌러 주세요'; }
+  } catch (x) { b.textContent = '이미 신청했어요 · 학원에서 연락드려요'; } /* 같은 번호 줄이 있으면 서버가 덮어쓰기를 막음 */
 });
 
 </script>
