@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>작년 입결로 보는 내 위치 · 영어발전소</title>
+<meta name="description" content="내신 평균과 모의 등급을 넣으면 작년(2026학년도) 입결과 비교한 위치와 2028 수능최저 기준을 보여 줘요. 합격 예측이 아니에요. 가입 없음 · 저장 안 함.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.gstatic.com https://www.google.com; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com; frame-src https://www.google.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--navy:#14213D;--ink:#1F2937;--sub:#4B5563;--line:#D9DCE3;--bg:#F7F6F2;--card:#FFFFFF;--yel:#FFBD59;--yel2:#FFF1D6;--ok:#0F7B55;--try:#8A5A00;--bad:#B42318;--gray:#4B5563}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+header{padding:8px 0 4px}.brand{font-weight:800;color:var(--navy);font-size:15px}.brand b{background:var(--yel);padding:0 6px;border-radius:4px;margin-right:6px}
+h1{font-size:26px;line-height:1.35;margin:10px 0 6px;color:var(--navy);letter-spacing:-.5px}
+.lead{color:var(--sub);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+h2{font-size:18px;margin:0 0 10px;color:var(--navy)}
+h2:focus{outline:none}
+fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}
+legend,label.f{display:block;font-weight:700;font-size:15px;margin:0 0 6px;padding:0}
+label.f{margin-top:14px}
+.hint{font-weight:400;color:var(--sub);font-size:13px;margin-left:6px}
+select,input{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+input[aria-invalid=true]{border-color:var(--bad)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:48px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-weight:700;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g3 label{display:block;font-weight:700;margin:0 0 4px;font-size:14px}
+.sub{font-size:13px;color:var(--sub);margin-top:6px}
+.conv{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.conv input{width:110px;min-height:44px;padding:8px 10px}
+.conv button{min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-weight:700;color:var(--navy);padding:0 12px}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-size:17px;font-weight:800;margin-top:18px}
+.btn.y{background:var(--yel);color:var(--navy);text-align:center;line-height:54px;text-decoration:none}
+.btn:disabled{opacity:.55}
+.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:1em}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.num{background:var(--yel2);border:1.5px solid var(--yel);border-radius:12px;padding:12px 6px;text-align:center}
+.num.w{background:#fff;border-color:var(--line)}
+.num b{display:block;font-size:28px;line-height:1.1;color:var(--navy)}
+.num b small{font-size:15px}
+.num span{display:block;font-size:13px;color:var(--sub);line-height:1.4;margin-top:4px}
+.basis{background:#F1F3F6;border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0 0;line-height:1.55}
+.grp{margin:16px 0 0}
+.grp h3{font-size:16px;margin:0 0 4px;color:var(--navy)}
+.grp p{margin:0 0 8px;color:var(--sub);font-size:14px}
+ul.u{list-style:none;margin:0;padding:0}
+ul.u li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+ul.u li:focus{outline:3px solid var(--navy);outline-offset:-3px}
+.pill{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1.5px solid currentColor}
+.p안정,.p적정{color:var(--ok)}.p도전,.p상향,.p경계{color:var(--try)}.p참고{color:var(--gray)}
+.u .nm{min-width:0}.u .nm b{display:block;overflow-wrap:anywhere}.u .nm span{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.u .gap{font-size:13px;color:var(--sub);text-align:right;white-space:nowrap}
+.more{background:#fff;border:1.5px solid var(--line);border-radius:10px;width:100%;min-height:44px;font:inherit;font-weight:700;color:var(--navy);margin-top:8px}
+.lock{background:var(--navy);color:#fff;border-radius:14px;padding:18px;margin:12px 0}
+.lock h2{color:#fff}.lock ul{margin:6px 0 0;padding-left:20px}.lock li{margin:2px 0}
+.lock .tease{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:15px}
+.note{font-size:14px;color:var(--sub);line-height:1.6}
+.warn{background:var(--yel2);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink);margin-top:10px}
+footer{font-size:13px;color:#3F4652;margin-top:24px;line-height:1.7}
+footer div{margin-top:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:360px){.num b{font-size:24px}h1{font-size:23px}}
+.take h2{font-size:17px}.take p{margin:6px 0 10px}.takecode{font-size:14px;line-height:1.5;padding:10px 12px;border:1px solid #E2DED5;border-radius:8px;background:#FAF9F6;word-break:break-all;margin-bottom:10px;user-select:all}
+</style></head><body>
+<div class="wrap">
+<header><div class="brand"><b>영발</b>영어발전소 입시연구소</div></header>
+<h1>작년 입결로 보는 내 성적 위치</h1>
+<p class="lead">공부하라는 말만 듣고 어디를 보고 가야 할지 모르겠다면, 내 성적이 지금 어디쯤인지부터 봐요 · 여기가 끝이 아니라 출발선이에요.</p>
+<p class="lead" style="font-size:14px" id="privLead">가입 없이 성적만 넣어요 · 넣은 성적은 이 화면 안에서만 계산하고 어디에도 보내거나 저장하지 않아요.</p>
+
+<section class="card" id="apply" aria-labelledby="apT" hidden>
+<h2 id="apT" tabindex="-1">신청하고 입장 코드 받기</h2>
+<p class="note" style="margin:0">신청하면 확인 뒤 문자로 입장 코드를 보내 드려요 · 성적은 신청서에 넣지 않아요</p>
+<label class="f" for="apName">학생 이름</label><input id="apName" type="text" autocomplete="name" maxlength="20">
+<label class="f" for="apPhone">코드 받을 휴대폰 번호 <span class="hint">학생 또는 보호자</span></label><input id="apPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678">
+<fieldset><legend>학년</legend><div class="seg" id="apGrade"><button type="button" data-v="예비고1" aria-pressed="false">예비 고1</button><button type="button" data-v="고1" aria-pressed="false">고1</button><button type="button" data-v="고2" aria-pressed="false">고2</button></div></fieldset>
+<label class="f" for="apTrack">희망 계열</label>
+<select id="apTrack"><option value="">골라 주세요</option><option>인문</option><option>사회</option><option>교육</option><option>자연</option><option>공학</option><option>의약</option><option>예체능</option></select>
+<div class="basis" style="margin-top:16px"><b>개인정보 수집 · 이용 안내 (필수)</b><br>모으는 것 · 학생 이름 · 휴대폰 번호 · 학년 · 희망 계열 · 이용 기록(쓴 날짜 · 결과 본 날 · 상담 누른 날)<br>쓰는 곳 · 신청 확인 · 입장 코드 문자 · 이용 현황 집계<br>보관 · 신청서는 신청한 날부터, 이용 기록은 기록한 날부터 6개월 뒤 지워요<br>저장 · 서버는 Google Firebase에 맡겨요<br>동의하지 않을 수 있어요 · 동의하지 않으면 이 화면을 쓸 수 없어요<br>성적은 모으지 않아요(이 화면 안에서만 계산)</div>
+<label class="f" style="display:flex;gap:8px;align-items:flex-start;font-weight:600"><input type="checkbox" id="apAgree" style="width:22px;min-height:22px;margin-top:3px"> 위 내용에 동의해요 (필수)</label>
+<label class="f" style="display:flex;gap:8px;align-items:flex-start;font-weight:600;margin-top:8px"><input type="checkbox" id="apConsult" style="width:22px;min-height:22px;margin-top:3px"> 입시 학습 설계 상담 · 설명회 안내 연락을 받을게요 (선택 · 안 골라도 써요)</label>
+<div class="sub" style="margin:2px 0 0 30px">선택 동의 · 위 이름 · 휴대폰 번호 · 학년 · 계열로 상담 · 설명회 안내 전화 · 문자를 드려요 · 신청한 날부터 6개월 뒤 지우고, 언제든 학원으로 말하면 바로 멈춰요</div>
+<label class="f" style="display:flex;gap:8px;align-items:flex-start;font-weight:600;margin-top:8px"><input type="checkbox" id="apAge" style="width:22px;min-height:22px;margin-top:3px"> 만 14세 이상이에요 (필수 · 만 14세 미만은 받지 않아요)</label>
+<button class="btn" id="apGo" type="button">신청하기</button>
+<div class="err" id="apErr" role="alert"></div>
+<p class="note" style="margin-top:12px">이미 코드를 받았다면 · <button type="button" id="apToCode" class="more" style="display:inline;width:auto;padding:0 12px;margin:0">입장 코드 넣기</button></p>
+</section>
+
+<section class="card" id="codeBox" aria-labelledby="cdT" hidden>
+<h2 id="cdT" tabindex="-1">입장 코드 넣기</h2>
+<div class="warn" id="cdDone" hidden>신청됐어요 · 확인 뒤 문자로 입장 코드를 보내 드려요</div>
+<label class="f" for="cdIn">문자로 받은 코드 8자리</label><input id="cdIn" type="text" autocomplete="one-time-code" autocapitalize="characters" maxlength="12" placeholder="예: AB3D-7KQ9">
+<button class="btn" id="cdGo" type="button">입장하기</button>
+<div class="err" id="cdErr" role="alert"></div>
+<p class="note" style="margin-top:12px">아직 신청 전이라면 · <button type="button" id="cdToApply" class="more" style="display:inline;width:auto;padding:0 12px;margin:0">신청하기</button></p>
+</section>
+<div class="note" id="gateWait" hidden style="margin:16px 0">불러오는 중이에요…</div>
+
+<section class="card" id="inCard" aria-labelledby="inT">
+<h2 id="inT">성적 넣기</h2>
+<fieldset><legend>학년</legend>
+<div class="seg" id="grade"><button type="button" data-v="예비고1" aria-pressed="false">예비 고1</button><button type="button" data-v="고1" aria-pressed="false">고1</button><button type="button" data-v="고2" aria-pressed="true">고2</button></div>
+</fieldset>
+<label class="f" for="track">희망 계열</label>
+<select id="track"><option value="">골라 주세요</option><option>인문</option><option>사회</option><option>교육</option><option>자연</option><option>공학</option><option>의약</option><option>예체능</option></select>
+<label class="f" for="avg">내신 평균 <span class="hint">5등급제 · 예: 2.35</span></label>
+<input id="avg" type="text" inputmode="decimal" autocomplete="off" placeholder="1.00 ~ 5.00" aria-describedby="avgSub err">
+<div class="sub" id="avgSub">아직 내신이 없으면(중학생 · 예비 고1) 목표로 하는 성적을 넣어 보세요.</div>
+<div class="conv"><label for="nine" class="sub" style="margin:0">9등급제 평균을 알면</label><input id="nine" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 3.2"><button type="button" id="nineGo">5등급으로 바꿔 넣기</button></div>
+<div class="sub" id="nineOut" aria-live="polite"></div>
+<fieldset><legend>모의고사 등급 <span class="hint">수능최저를 볼 때 · 비워도 돼요</span></legend>
+<div class="g3">
+<div><label for="mK">국어</label><select id="mK"></select></div>
+<div><label for="mM">수학</label><select id="mM"></select></div>
+<div><label for="mE">영어</label><select id="mE"></select></div>
+<div><label for="mSO">통합사회</label><select id="mSO"></select></div>
+<div><label for="mSC">통합과학</label><select id="mSC"></select></div>
+<div><label for="mH">한국사</label><select id="mH"></select></div>
+</div></fieldset>
+<button class="btn" id="go" type="button">작년 입결과 비교하기</button>
+<div class="err" id="err" role="alert"></div>
+</section>
+
+<div id="say" class="sr" aria-live="polite"></div>
+<div id="out"></div>
+
+<footer>
+<div>기준 · 2026학년도 수시 입결(대학어디가 공개 자료) · 학생부 교과전형 · 70%컷(작년 최종 등록자 중 위에서 70%째 성적) · 9등급 입결을 5등급으로 바꾼 값 · 수능최저는 2028학년도 대학 발표 기준.</div>
+<div>합격 예측이 아니에요 · 올해 경쟁률 · 모집 인원 · 대학 기준이 바뀌면 결과가 달라져요 · 학생부 종합 · 정시 · 지역 전형은 상담에서 같이 봐요.</div>
+<div id="privFoot">개인정보 · 이름 · 학교 · 성적을 받지 않아요 · 이 페이지는 서버에 아무것도 보내지 않아요(쿠키 없음).</div>
+<div id="acad"></div>
+<div id="ver"></div>
+</footer>
+</div>
+<script>
+"use strict";
+let LITE = null;
+const CONSULT = {"plant": true, "academy": ""};
+const GATE = {"plant": true, "fb": {"apiKey": "AIzaSyBKEazd3bS0xe3kf22wvOmKoU6jHmtkZPk", "authDomain": "yeongbal-plant.firebaseapp.com", "projectId": "yeongbal-plant", "storageBucket": "yeongbal-plant.firebasestorage.app", "messagingSenderId": "1039637490828", "appId": "1:1039637490828:web:4e5b06004f7352a40a5fa9"}}; /* 신청제 빌드만 · Firebase 웹 설정 (공개해도 되는 값) */
+const DB = {}, L = {}; /* 자료가 오면 boot()가 채움 · 계산 코드는 부를 때 읽음 */
+/* ---- app.html @lite judge (그대로) ---- */
+L.f2 = x => x == null ? '—' : (Math.round(Math.round(x * 1e6) / 1e4 + 1e-9) / 100).toFixed(2); // 셋째 자리 반올림 표시
+L.f1 = x => x == null || isNaN(x) ? '—' : (Math.round(Math.round(x * 1e6) / 1e5 + 1e-9) / 10).toFixed(1); // 둘째 자리 반올림 표시 · L.f2 와 같은 방식 (요청 51 · toFixed 는 4.35 → 4.3 처럼 5에서 안 올리는 때가 있음)
+// σ(5) 맨 위 구간 0.043 = σ(9) 0.057 × 기울기 0.75 · 기울기를 1.42부터 잼(1.00~1.42는 5등급 1.000으로 눌려 폭이 0이라 빼고 계산) · 판정로직 산출근거 「표준편차_5등급」 첫 줄
+L.sigmaOf = function (cut, kind) {
+  for (const [a, b, sk, sj] of DB.sigma) if (cut >= a && cut < b) return kind === 'K' ? sk : sj;
+  const l = DB.sigma[DB.sigma.length - 1];
+  return kind === 'K' ? l[2] : l[3];
+};
+L.judge = function (avg, cut) {
+  const s = L.sigmaOf(cut, 'K'), d = avg - cut, e = 1e-9; // 경계값이 정확히 같을 때 소수 오차 방지
+  if (d <= -0.52 * s + e) return '안정';
+  if (d <= e) return '적정';
+  if (d <= 0.76 * s + e) return '도전';
+  if (d <= 1.48 * s + e) return '상향';
+  return '무리';
+};
+L.gapText = function (avg, cut) {
+  const d = Math.round((avg - cut) * 1e6) / 1e6; // 소수 오차를 먼저 지우고 셋째 자리에서 반올림
+  let v = Math.round(Math.abs(d) * 100 + 1e-9) / 100;
+  if (Math.abs(d) < 0.05) return '컷과 거의 같음'; /* 0.05 안쪽은 숫자 대신 · 「컷 2.30 · 지금 2.30 → 0.01 등급 부족」처럼 같은 숫자인데 모자란다고 읽히던 것 (레드2 R8) · 판정 값(d · j)은 그대로 */
+  return d <= 0 ? L.f2(v) + ' 등급 여유' : L.f2(v) + ' 등급 부족';
+};
+
+/* ---- app.html @lite min (그대로) ---- */
+const SUBJ = { K: '국어', M: '수학', E: '영어', SO: '통합사회', SC: '통합과학', H: '한국사', T1: '탐구', TA: '탐구 평균' };
+/* 2028 꼴 읽기 · row = [대학, 구분, 전형명, 계열, 기본, 추가, 확인 필요, 탐구 반영, 영어, 한국사, 노란, 출처] */
+L.MIN_BAD = /인문 기준 또는|교과 일반과 동일|하향|응시$|범위/; /* 다른 기준을 끌어 쓰거나 숫자가 없는 꼴 */
+L.MIN_COND = /수학 필수:|화학교육은|의예과만|자연계 수학 필수 반영 \(|사범대 자연계열은|네 가지 기준|논술 언어형으로/; /* 모집단위마다 조건이 갈리는 추가 규칙 */
+L.min28 = function (row) {
+  const base = String(row[4] || '').replace(/\s+/g, ' ').trim(), add = String(row[5] || ''), tm = String(row[7] || '-'), eng = String(row[8] || ''), han = String(row[9] || '');
+  if (!base) return { bad: '기본 규칙 없음' };
+  if (base === '최저 없음') return { none: true };
+  if (L.MIN_BAD.test(base)) return { bad: '자동 판정이 안 되는 기준이에요 · 모집요강에서 직접 확인해요' }; /* 다른 기준을 끌어 쓰는 꼴 · 안내는 한 문장으로 (사용성4 ②) */
+  if (L.MIN_COND.test(add)) return { bad: '자동 판정이 안 되는 기준이에요 · 모집요강에서 직접 확인해요' }; /* 모집단위마다 조건이 갈리는 추가 규칙 */
+  const P = { inc: [], tm, rnd: /반올림/.test(add) ? 'round' : /올림/.test(add) ? 'ceil' : /절사(?!하지)/.test(add) ? 'floor' : null }; /* 반올림 = 0.5에서 올림(1.5 → 2 · 요청 61) */
+  let m, clause;
+  if ((m = base.match(/상위 (\d)개 \+ 수학 합산 (\d+)/))) { P.op = 'sum'; P.n = +m[1]; P.val = +m[2]; P.fixM = true; clause = m.index; }
+  else if ((m = base.match(/1등급 (\d)개(?: 이상)?/))) { /* 「3개 중 1등급 2개」 꼴도 (분교 · 요청 15) */ P.op = 'each'; P.n = +m[1]; P.val = 1; clause = m.index; }
+  else if ((m = base.match(/(\d)개 (?:영역 )?각 (\d)등급/))) { P.op = 'each'; P.n = +m[1]; P.val = +m[2]; clause = m.index; }
+  else if ((m = base.match(/상위 (\d)개 평균등급 (\d+) 이내/))) { P.op = 'sum'; P.n = +m[1]; P.val = +m[2] * +m[1]; clause = m.index; }
+  else if ((m = base.match(/(\d)개 (?:영역 )?(?:이상 )?(\d)등급 이내/))) { /* 「중 1개 3등급 이내」(영역 낱말 없음 · 분교) */ P.op = 'each'; P.n = +m[1]; P.val = +m[2]; clause = m.index; }
+  else if ((m = base.match(/(\d)개 (?:영역 )?(?:등급 )?합 (\d+)/))) { P.op = 'sum'; P.n = +m[1]; P.val = +m[2]; clause = m.index; }
+  else return { bad: '기본 규칙 꼴을 못 읽음' };
+  let pre = base.slice(0, clause);
+  if (/수학 · 탐구 포함/.test(base)) P.inc.push({ any: ['M'], k: 1 }, { any: ['T'], k: 1 });
+  else if (/수학 포함/.test(base)) P.inc.push({ any: ['M'], k: 1 });
+  if (/국어 포함/.test(base)) P.inc.push({ any: ['K'], k: 1 });
+  pre = pre.replace(/\d개 영역 중|\d개 중|수학 · 탐구 포함|수학 포함|국어 포함|상위|중/g, ' ');
+  const hint = (pre.match(/탐\(([^)]*)\)/) || [])[1] || '';
+  pre = pre.replace(/\([^)]*\)/g, '');
+  let pool = [];
+  pre.split(/[·\/]/).map(x => x.trim()).filter(Boolean).forEach(t => { const k = t === '국' ? 'K' : t === '수' ? 'M' : t === '영' ? 'E' : t === '한국사' ? 'H' : t === '탐' ? 'T' : /^(사탐|사|통합사회|통사)$/.test(t) ? 'SO' : /^(과탐|과|통합과학|통과)$/.test(t) ? 'SC' : t === '직업' ? '' : '?'; if (k === '?') P.unk = t; else if (k && !pool.includes(k)) pool.push(k); });
+  if (P.unk) return { bad: '과목 표기를 못 읽음 (' + P.unk + ')' };
+  if (!pool.length) pool = ['K', 'M', 'E', 'T'];
+  if (/^(과학|통합과학|과탐)$/.test(hint)) pool = pool.map(x => x === 'T' ? 'SC' : x);
+  if (/탐구는 통합과학|사회탐구 점수가 더 높아도 과학탐구/.test(add)) pool = pool.map(x => x === 'T' ? 'SC' : x);
+  if (pool.includes('SO') && pool.includes('SC') && ['상위1', '평균', '과탐만'].includes(tm)) pool = pool.filter(x => x !== 'SO' && x !== 'SC').concat('T');
+  if (pool.includes('T')) { if (tm === '독립') pool = pool.filter(x => x !== 'T').concat(['SO', 'SC']); else if (tm === '상위1') pool = pool.map(x => x === 'T' ? 'T1' : x); else if (tm === '평균') pool = pool.map(x => x === 'T' ? 'TA' : x); else if (tm === '과탐만') pool = pool.map(x => x === 'T' ? 'SC' : x); else return { bad: '탐구 반영 방식 표기 없음' }; }
+  P.inc.forEach(r => { r.any = r.any.flatMap(a => a === 'T' ? ['T1', 'TA', 'SO', 'SC'] : [a]); });
+  if (/(^|· )수학 (필수 반영|필수|포함)(?! 아님)/.test(add) && !/수학 필수 아님/.test(add)) P.inc.push({ any: ['M'], k: 1 });
+  const tParen = (add.match(/수학 · 탐구\(([^)]*)\) 포함/) || [])[1];
+  if (tParen != null) P.inc.push({ any: ['M'], k: 1 }, /과학|과탐/.test(tParen) ? { any: ['SC'], k: 1 } : { any: ['T1', 'TA', 'SO', 'SC'], k: 1 });
+  if (/국 · 수 모두 포함/.test(add)) P.inc.push({ any: ['K'], k: 1 }, { any: ['M'], k: 1 });
+  if (/국 · 수 중 1개 포함/.test(add)) P.inc.push({ any: ['K', 'M'], k: 1 });
+  if (/국어 필수 포함/.test(add)) P.inc.push({ any: ['K'], k: 1 });
+  /* PRD64 · 사업기획팀 ver.1.61 꼴 · 탐구 포함 · 영어 포함 · 영어를 넣을 때만 영어 등급 · 반영 영역 각 N · 수학 1등급 올림 */
+  if (/(^|· )탐구 포함/.test(add)) P.inc.push({ any: ['T1', 'TA', 'SO', 'SC'], k: 1 });
+  if (/(^|· )영어 필수 포함/.test(add)) P.inc.push({ any: ['E'], k: 1 });
+  if ((m = add.match(/영어를 넣으면 영어 (\d)등급 이내/))) P.engIf = +m[1];
+  if ((m = add.match(/반영 영역 각 (\d)등급 이내/))) P.eachMax = +m[1];
+  if (/수학 등급 1등급 올려 계산/.test(add)) P.mUp = 1;
+  if ((m = add.match(/응시 필수 ([국수영탐사과](?: · [국수영탐사과])*)/))) P.need = m[1].split(' · '); /* 원자료 「모두 응시」 · 빈 영역이 있으면 판정 안 함(PRD64 레드팀 · 결과가 실제보다 좋아지지 않게) */
+  /* 과학 필수 · 괄호가 과학인 「수학 · 탐구(…) 포함」 — 탐구 자리를 통합과학 값으로만 셈 · 상위1(T1)은 통합사회일 수 있고 평균(TA)은 통합사회가 섞여 거짓 충족 (요청 18 · 레드팀 M5) · 결과가 실제보다 좋아지지 않는 쪽 */
+  if (/(^|· )과학 필수/.test(add) || /과학|과탐/.test(tParen || '')) { pool = [...new Set(pool.map(x => x === 'T1' || x === 'TA' ? 'SC' : x))]; P.inc = P.inc.map(r => ({ any: [...new Set(r.any.map(a => a === 'T1' || a === 'TA' ? 'SC' : a))], k: r.k })); P.inc.push({ any: ['SC'], k: 1 }); }
+  if (/국어 · 영어 미반영/.test(add)) pool = pool.filter(x => x !== 'K' && x !== 'E');
+  if (/국어는 반영 영역에서 빠짐/.test(add)) pool = pool.filter(x => x !== 'K');
+  if (/한국사를 합산 대상/.test(add) && !pool.includes('H')) pool.push('H');
+  if (/탐구 2개 과목만으로는/.test(add)) P.notOnlyT = true;
+  if (/영어 미반영/.test(eng)) pool = pool.filter(x => x !== 'E');
+  else if ((m = eng.match(/^(\d)등급 이내$/))) { P.eng = +m[1]; pool = pool.filter(x => x !== 'E'); }
+  else if ((m = eng.match(/영어 (\d)등급 이내 별도 충족/))) P.eng = +m[1];
+  if (/1 · 2등급은 모두 1등급/.test(eng)) P.engMap = true;
+  if (/20% 미만/.test(eng)) P.engNote = '영어 1 · 2등급 통합은 2등급 누적 비율에 달려 반영 안 함';
+  if ((m = han.match(/^(\d)등급 이내$/))) P.han = +m[1]; else if (/합산 영역에 포함/.test(han) && !pool.includes('H')) pool.push('H');
+  P.pool = pool; return P;
+};
+/* 영어 · 한국사 따로 통과 조건 글 · 수능 최저 표 기준 칸 (사용성4 ①) */
+L.minSide = row => { const P = L.min28(row); return [P.eng != null ? '영어 ' + P.eng + '등급 이내' : '', P.han != null ? '한국사 ' + P.han + '등급 이내' : ''].filter(Boolean).join(' · '); };
+L.minVal = function (k, mock, P) { const so = mock.SO, sc = mock.SC;
+  if (k === 'T1') { const a = [so, sc].filter(v => v != null); return a.length ? Math.min(...a) : null; }
+  if (k === 'TA') { if (so == null || sc == null) return null; const v = (so + sc) / 2; return P.rnd === 'floor' ? Math.floor(v) : P.rnd === 'ceil' ? Math.ceil(v) : P.rnd === 'round' ? Math.floor(v + 0.5) : v; }
+  let v = mock[k]; if (k === 'E' && v === 2 && P.engMap) v = 1; if (k === 'M' && P.mUp && v != null) v = Math.max(1, +v - P.mUp); return v == null ? null : +v; };
+L._emc = new WeakMap();
+L.evalMin = function (row, mock, mk0) { const mk = mk0 || (((typeof S !== 'undefined' && S && S.students || []).find(x => x.mock === mock) || (typeof curStu === 'function' && S ? curStu() : null) || {}).grade || '') + JSON.stringify(mock); /* mk0 · 부르는 쪽이 한 번 만든 열쇠(학년 + 모의) · 행마다 다시 만들지 않음 (요청 28 · 300명에서 화면 그리기 200ms 넘음) */ let mm = L._emc.get(row); if (!mm) { mm = new Map(); L._emc.set(row, mm); } if (mm.has(mk)) return Object.assign({}, mm.get(mk)); const out = L._evalMin(row, mock); if (mm.size > 50) mm.clear(); mm.set(mk, out); return Object.assign({}, out); };
+// 수능 최저 판정 (2028 검증본 꼴) · 결과 { st 충족 | 근접 | 미달 | 판정불가 | 최저 없음, gap, sum, op, used, sideFail, why }
+L._evalMin = function (row, mock) {
+  const stu = (typeof S !== 'undefined' && S && S.students || []).find(x => x.mock === mock) || (typeof curStu === 'function' && S ? curStu() : null) || {};
+  const P = L.min28(row);
+  if (P.none) return { st: '최저 없음' };
+  if (stu.grade && minOld(stu)) return { st: '판정불가', why: '2028 대입 기준 자료 · 고3 판정 안 함' };
+  if (P.bad) return { st: '판정불가', why: P.bad };
+  if (P.need) { const NK = { 국: ['K'], 수: ['M'], 영: ['E'], 사: ['SO'], 과: ['SC'] }, miss0 = P.need.filter(a => a === '탐' ? mock.SO == null && mock.SC == null : (NK[a] || []).some(k => mock[k] == null)); if (miss0.length) return { st: '판정불가', why: '응시 필수 영역 미입력(' + miss0.join(' · ') + ')' }; }
+  const items = P.pool.map(k => ({ k, v: L.minVal(k, mock, P) })), have = items.filter(x => x.v != null), miss = items.filter(x => x.v == null).map(x => x.k);
+  const missTxt = () => [...new Set(miss.flatMap(k => k === 'T1' || k === 'TA' ? ['SO', 'SC'].filter(x => mock[x] == null) : [k]))].map(k => SUBJ[k]).join(' · ') + ' 미입력';
+  let best = null;
+  const pickFrom = P.fixM ? have.filter(x => x.k !== 'M') : have, need = P.n;
+  const mV = P.fixM ? L.minVal('M', mock, P) : null;
+  if (P.fixM && mV == null) return { st: '판정불가', why: '수학 미입력' };
+  (function rec(st, cur) { if (cur.length === need) { const pk = P.fixM ? cur.concat([{ k: 'M', v: mV }]) : cur.slice();
+      if (!P.inc.every(r => pk.filter(p => r.any.includes(p.k)).length >= r.k)) return; if (P.notOnlyT && pk.every(p => ['SO', 'SC', 'T1', 'TA'].includes(p.k))) return;
+      const sum = pk.reduce((a, p) => a + p.v, 0), pen = pk.reduce((a, p) => a + (P.eachMax ? Math.max(0, p.v - P.eachMax) : 0) + (P.engIf && p.k === 'E' ? Math.max(0, p.v - P.engIf) : 0), 0), gap = (P.op === 'sum' ? sum - P.val : pk.reduce((a, p) => a + Math.max(0, p.v - P.val), 0)) + (P.op === 'sum' && pen ? Math.max(pen, 1 - Math.min(0, sum - P.val)) : pen); /* 반영 영역 각 N · 영어를 넣을 때 영어 N — 넘치면 충족이 아님 */
+      if (!best || gap < best.gap) best = { gap, sum, pk }; return; }
+    for (let i = st; i < pickFrom.length; i++) { cur.push(pickFrom[i]); rec(i + 1, cur); cur.pop(); } })(0, []);
+  let sideFail = false; const sideMiss = [];
+  const sideWhy = [];
+  if (P.eng != null) { if (mock.E == null) sideMiss.push('영어'); else if (+mock.E > P.eng) { sideFail = true; sideWhy.push('영어 ' + mock.E + '등급'); } }
+  if (P.han != null) { if (mock.H == null) sideMiss.push('한국사'); else if (+mock.H > P.han) { sideFail = true; sideWhy.push('한국사 ' + mock.H + '등급'); } }
+  if (sideMiss.length) return { st: '판정불가', why: sideMiss.join(' · ') + ' 미입력' };
+  if (!best) return { st: '판정불가', why: miss.length ? missTxt() : '조건에 맞는 과목 조합 없음' };
+  if (best.gap > 0 && miss.length && !sideFail) return { st: '판정불가', why: missTxt() }; /* 빠진 과목이 있으면 · 이미 충족이 아니면 판정 안 함 */
+  const used = best.pk.map(p => SUBJ[p.k] + ' ' + (Number.isInteger(p.v) ? p.v : L.f1(p.v))).join(' · ') + (P.engNote ? ' · ' + P.engNote : '');
+  const out = { gap: best.gap, sum: best.sum, used, op: P.op, sideFail, sideWhy };
+  out.st = best.gap <= 0 && !sideFail ? '충족' : best.gap <= 1 && !sideFail ? '근접' : '미달';
+  return out;
+};
+
+/* ---- app.html @lite minfit (그대로) ---- */
+const MINKW = { 인문: ['인문', '국제', '어문', '글로벌'], 사회: ['사회', '경영', '경상', '경제', '행정', '통상'], 교육: ['교육', '사범'], 자연: ['자연', '과학', '통계', '수학', '생활', '농업', '바이오'], 공학: ['공학', '공과', 'IT', 'SW', '반도체', '전자', '클라우드', '항공', '에너지', '자연'], 의약: ['의', '약', '간호', '수의', '치의', '한의', '보건', '바이오헬스', '자연', '물리치료', '작업치료', '임상병리', '치위생', '방사선', '응급구조'], 예체능: ['예체', '예술', '체육'] }; /* 보건 계열 학과(물리치료 등)를 의약으로 · 사회 계열 학생 최저 목록에 물리치료가 섞이던 것 (무료판 레드팀 11-29) */
+/* 정시 목록용 계열 낱말 · 수능 최저(MINKW · minFit)와 따로 둠 (B18 정함) · 수능 최저 표 결과는 그대로
+   사회 「상경」(연세대 상경계열 · 한국외대 상경대학) · 공학 「인공지능 · 소프트웨어 · 컴퓨터」 · 의약 「임상 · 병리」 · 자연 「천문」 (입시전문가3 3장 표본 · B19) */
+const JVKW = Object.fromEntries(Object.entries(MINKW).map(([k, v]) => [k, v.concat({ 사회: ['상경'], 공학: ['인공지능', '소프트웨어', '컴퓨터'], 의약: ['임상', '병리'], 자연: ['천문'] }[k] || [])]));
+function minFit(s, r) { if (!s.track) return true; const t = r[3] || ''; let c = minFit.c || (minFit.c = new Map()); let hit = c.get(t); if (!hit) { hit = Object.keys(MINKW).filter(k => MINKW[k].some(w => t.includes(w))); c.set(t, hit); } return !hit.length || hit.includes(s.track); } /* 모집단위 글자별 계열 찾기를 한 번만 (요청 28 · 화면 한 번에 수십 번 불림) */
+
+/* ---- app.html @lite to5 (그대로) ---- */
+L.to5 = function (v) { if (v == null) return null; const P = L.P95; if (v <= P[1][0]) return 1; for (let i = 1; i < P.length; i++) if (v <= P[i][0]) { const [a, x] = P[i - 1], [b, y] = P[i]; return Math.round((x + (y - x) * (v - a) / (b - a)) * 1000) / 1000; } return 5; };
+
+/* ---- app.html @lite to9 (그대로) ---- */
+L.to9 = function (v) { if (v == null || !(v >= 1)) return null; const P = L.P95; if (v <= 1) return P[1][0]; for (let i = 1; i < P.length; i++) if (v <= P[i][1] + 1e-9) { const [a, x] = P[i - 1], [b, y] = P[i]; if (y === x) return b; return Math.round((a + (b - a) * (v - x) / (y - x)) * 10) / 10; } return 9; };
+
+/* ---- 무료판 화면 (계산은 위 앱 코드 그대로) ---- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+let ROWS = [];
+['mK', 'mM', 'mE', 'mSO', 'mSC', 'mH'].forEach(id => { $('#' + id).innerHTML = '<option value="">—</option>' + Array.from({ length: 9 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join(''); });
+let GRADE = '고2';
+/* 앱 renderJudge · renderMin 과 같은 묶음 · 같은 정렬 (tests/lite_parity.js 가 앱과 줄 단위로 대조) */
+function calc(inp) {
+  const avg = inp.avg, list = (LITE.lists[inp.track] || []).map(i => ROWS[i]);
+  const g = { '안정 및 적정': [], '도전 및 상향': [], '무리': [], '참고': [] };
+  list.forEach(r => { const j = r.ref ? '참고' : L.judge(avg, r.c5); (j === '안정' || j === '적정' ? g['안정 및 적정'] : j === '무리' ? g['무리'] : j === '참고' ? g['참고'] : g['도전 및 상향']).push({ j, r, d: avg - r.c5, gap: L.gapText(avg, r.c5) }); });
+  const tk = r => r.med ? -1 : r.i;
+  Object.values(g).forEach(a => a.sort((x, y) => tk(x.r) - tk(y.r) || y.d - x.d || x.r.u.localeCompare(y.r.u)));
+  let mn = null;
+  if (['K', 'M', 'E'].every(k => inp.mock[k] != null)) {
+    const s = { track: inp.track }, mk = (inp.grade || '') + JSON.stringify(inp.mock);
+    const all = LITE.min.map(r => ({ r, e: L.evalMin(r, inp.mock, mk) }));
+    const fit = all.filter(x => minFit(s, x.r)), seen = new Set(fit.map(x => x.r));
+    all.forEach(x => { if (String(x.r[6] || '').trim() && !seen.has(x.r)) fit.push(x); });
+    const m = { '충족': [], '근접': [], '미달': [], '확인 필요': [], '판정불가': [], '최저 없음': [] };
+    fit.forEach(x => m[String(x.r[6] || '').trim() ? '확인 필요' : x.e.st].push(x));
+    m['충족'].sort((a, b) => a.e.gap - b.e.gap || a.r[0].localeCompare(b.r[0]));
+    ['근접', '미달'].forEach(k => m[k].sort((a, b) => (a.e.sideFail && a.e.gap <= 0) - (b.e.sideFail && b.e.gap <= 0) || a.e.gap - b.e.gap || a.r[0].localeCompare(b.r[0])));
+    mn = m;
+  }
+  return { g, mn };
+}
+
+function norm(v) { return String(v || '').replace(/[０-９．，]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[,，]/g, '.').trim(); }
+function readIn() {
+  const t = $('#track').value, a0 = norm($('#avg').value);
+  if (!t) return { err: '희망 계열을 골라 주세요', at: '#track' };
+  if (!/^\d(\.\d{1,2})?$/.test(a0) || +a0 < 1 || +a0 > 5) return { err: '내신 평균은 1.00 ~ 5.00 사이 숫자로 넣어요 (5등급제 · 소수 둘째 자리까지)', at: '#avg' };
+  const mock = {}; [['K', 'mK'], ['M', 'mM'], ['E', 'mE'], ['SO', 'mSO'], ['SC', 'mSC'], ['H', 'mH']].forEach(([k, id]) => { const v = $('#' + id).value; if (v) mock[k] = +v; });
+  return { grade: GRADE, track: t, avg: +a0, mock };
+}
+const STEP = 20;
+const uniN = a => new Set(a.map(x => x.r.u)).size;
+const cut = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n) + '…' : s; };
+function gapEasy(x) { if (x.j === '참고') return esc(x.r.ref); if (Math.abs(x.d) < 0.05) return '컷과 거의 같음'; return L.f2(Math.abs(Math.round(x.d * 1e6) / 1e6)) + (x.d <= 0 ? ' 좋음' : ' 모자람'); }
+function pill(x) { const j = x.j !== '참고' && Math.abs(x.d) < 0.05 ? '경계' : x.j; return `<span class="pill p${esc(j)}">${esc(j)}</span>`; } /* 0.05 안쪽은 숫자도 같아 보이므로 이름도 하나로 (레드팀 현장) · 묶음은 앱 판정 그대로 */
+function liRow(x) { return `<li tabindex="-1"><span>${pill(x)}</span><span class="nm"><b>${esc(x.r.u)}</b><span>${esc(cut(x.r.d, 30))} · ${esc(cut(x.r.t, 24))}</span></span><span class="gap">환산 컷 ${L.f2(x.r.c5)}<br>${gapEasy(x)}</span></li>`; }
+function grpHtml(k, title, a, desc) { if (!a.length) return ''; return `<div class="grp"><h3>${title} · 대학 ${uniN(a)}곳 · 학과 ${a.length}개</h3><p>${desc}</p><ul class="u" data-g="${k}">${a.slice(0, 5).map(liRow).join('')}</ul>${a.length > 5 ? `<button class="more" type="button" data-more="${k}" data-n="5">더 보기 (${Math.min(a.length - 5, STEP)}개 더 · 모두 ${a.length}개)</button>` : ''}</div>`; }
+let LAST = null, BUSY = false;
+function clearOut(msg) { $('#out').innerHTML = ''; LAST = null; if (msg) $('#say').textContent = ''; }
+function render() {
+  if (BUSY) return; BUSY = true; $('#go').disabled = true; setTimeout(() => { BUSY = false; $('#go').disabled = false; }, 400);
+  const inp = readIn(); $('#err').textContent = inp.err || ''; $('#avg').setAttribute('aria-invalid', inp.at === '#avg' ? 'true' : 'false');
+  if (inp.err) { clearOut(true); $(inp.at).focus(); return; }
+  const R = calc(inp); LAST = R;
+  const A = R.g['안정 및 적정'], U = R.g['도전 및 상향'], minOk = R.mn ? R.mn['충족'] : null;
+  const minU = minOk ? [...new Set(minOk.map(x => x.r[0]))].sort((a, b) => (LITE.minTier[a] ?? 99) - (LITE.minTier[b] ?? 99) || a.localeCompare(b)) : null;
+  const near = R.mn ? R.mn['근접'].length : 0, undec = R.mn ? R.mn['판정불가'].length : 0;
+  const yrNote = inp.grade === '고2' ? '' : `<div class="warn">${inp.grade === '고1' ? '고1은 2029학년도' : '예비 고1은 2030학년도'} 대입이에요 · 작년 입결 · 2028 수능최저로 본 방향 참고예요</div>`;
+  const medNote = inp.track === '의약' ? '<div class="warn">의약 계열 교과전형은 수능최저가 높은 곳이 많아요 · 아래 수능최저 결과를 같이 봐요</div>' : '';
+  const close = U.length ? U.reduce((a, x) => (x.d < a.d ? x : a), U[0]) : null; /* 차이가 가장 작은 학과 (레드팀 재점검 ①) */
+  const tease = close ? `가장 가까운 한 걸음 · <b>${esc(close.r.u)} ${esc(cut(close.r.d, 20))}</b> — ${Math.abs(close.d) < 0.05 ? '컷과 거의 같음(경계)' : '내신 ' + L.f2(Math.abs(close.d)) + ' 모자람'} · 어느 과목에서 올릴지는 상담에서 같이 정해요` : A.length ? `안정 · 적정 대학 ${uniN(A)}곳 중 어디를 먼저 볼지, 학생부 종합까지 같이 정해요` : '지금 성적에서 먼저 올릴 과목 순서를 같이 정해요';
+  $('#out').innerHTML = `<section class="card" aria-labelledby="rT"><h2 id="rT" tabindex="-1">${esc(inp.track)} 계열 · 내신 ${L.f2(inp.avg)} · 작년 입결과 비교</h2>
+  <div class="nums"><div class="num"><b>${uniN(A)}<small>곳</small></b><span>안정 · 적정 대학<br>학과 ${A.length}개</span></div><div class="num w"><b>${uniN(U)}<small>곳</small></b><span>조금 더 올리면<br>학과 ${U.length}개</span></div><div class="num ${R.mn ? '' : 'w'}"><b>${R.mn ? minU.length + '<small>곳</small>' : '—'}</b><span>${R.mn ? '수능최저 충족<br>전형 ' + minOk.length + '개' : '모의 국 · 수 · 영을<br>넣으면 나와요'}</span></div></div>
+  <div class="basis"><b>읽는 법</b> · 작년 합격자 70%컷(위에서 70%째 성적)과 내 내신을 견준 결과예요 · 「안정 · 적정」도 합격을 뜻하지 않아요 · 5등급제 ${L.f2(inp.avg)}은 예전 9등급제로 치면 약 ${(L.to9(inp.avg) || 0).toFixed(1)}</div>
+  ${yrNote}${medNote}
+  ${grpHtml('안정 및 적정', '안정 · 적정', A, (inp.track === '의약' ? '작년 70%컷보다 내신이 좋거나 비슷한 학과 · 의예 · 치의예 · 한의예 · 약학 · 수의예를 맨 위(그 안은 컷이 높은 학과부터) · 그다음 서울 주요 대학 → 지역거점국립 → 그 밖' : '작년 70%컷보다 내신이 좋거나 비슷한 학과 · 대학 순서는 서울 주요 대학 → 지역거점국립 → 그 밖 · 같은 순서 안은 컷이 높은 학과부터'))}
+  ${grpHtml('도전 및 상향', '조금 더 올리면', U, '작년 70%컷보다 조금 모자라 내신을 더 올려야 하는 학과')}
+  ${R.mn ? `<div class="grp"><h3>수능최저 (2028 · 학생부 교과) · 맞는 대학 ${minU.length}곳</h3><p>최저 기준만 본 결과예요 · 내신 · 서류는 따로${near ? ` · 1등급만 더 올리면 맞는 전형 ${near}개 더` : ''}${undec ? ` · 탐구 · 한국사를 넣으면 ${undec}개 더 판정` : ''}</p><ul class="u" data-g="min">${minU.slice(0, 5).map(u => `<li tabindex="-1"><span class="pill p적정">충족</span><span class="nm"><b>${esc(u)}</b><span>${esc(cut(minOk.filter(x => x.r[0] === u).map(x => x.r[3]).join(' · '), 40))}</span></span><span class="gap"></span></li>`).join('')}</ul>${minU.length > 5 ? `<button class="more" type="button" data-more="min" data-n="5">더 보기 (${Math.min(minU.length - 5, STEP)}곳 더 · 모두 ${minU.length}곳)</button>` : ''}</div>` : ''}
+  ${R.g['무리'].length || R.g['참고'].length ? `<p class="note" style="margin-top:14px">${R.g['무리'].length ? `지금은 어려운 학과 ${R.g['무리'].length}개` : ''}${R.g['무리'].length && R.g['참고'].length ? ' · ' : ''}${R.g['참고'].length ? `작년 자료가 적은 학과(경쟁률 없음 · 미달 · 모집 2명 이하) ${R.g['참고'].length}개` : ''}는 상담에서 같이 봐요.</p>` : ''}
+  </section>
+  <section class="lock" aria-labelledby="lT"><h2 id="lT">왜 · 얼마나 · 어떻게는 영발 상담에서</h2><div class="tease">${tease}</div><ul><li>고교 유형별로 먼저 볼 전형</li><li>과목별 주당 공부 시간 · 시기별 계획</li><li>지금 수준에 맞는 교재 · 인강 순서</li><li>학생부 종합 · 정시 위치</li></ul>
+  ${CONSULT.plant ? `<button class="btn y" type="button" data-plantconsult>상담 신청</button><div class="note" style="color:#E3E8F2;margin-top:8px">가입할 때 넣은 이름 · 연락처로 학원이 연락드려요 · 성적은 담기지 않아요</div>` : CONSULT.href ? `<a class="btn y" href="${esc(CONSULT.href)}" rel="noopener">${esc(CONSULT.label || '상담 신청')}</a><div class="note" style="color:#E3E8F2;margin-top:8px">상담 신청에는 성적이 담기지 않아요</div>` : `<button class="btn y" type="button" disabled>상담 연락처 준비 중</button>`}</section>`;
+  { /* PRD81 ① 학원에 가져가기 · 폰 안에서만 만든 글 · 서버로 안 감 · 카톡에 붙여도 안 깨지게 영문 · 숫자 · - 만 */
+    const TR = ['인문', '사회', '교육', '자연', '공학', '의약', '예체능'], GR = { '예비고1': 0, '고1': 1, '고2': 2 };
+    const code = 'YB1-G' + GR[inp.grade] + '-T' + TR.indexOf(inp.track) + '-' + inp.avg.toFixed(2) + '-' + ['K', 'M', 'E', 'SO', 'SC', 'H'].filter(k => inp.mock[k]).map(k => k + inp.mock[k]).join('');
+    const msg = '영발 무료판 결과 · ' + inp.grade + ' · ' + inp.track + ' · 내신 ' + inp.avg.toFixed(2) + ' · ' + code;
+    const box = document.createElement('section'); box.className = 'card take'; box.innerHTML = `<h2>학원에 가져가기</h2><p>등록 · 상담 때 이 글을 보여 주거나 학원 카톡으로 보내면 넣은 성적을 다시 안 넣어도 돼요</p><div class="takecode" tabindex="0">${esc(msg)}</div><button class="btn" type="button" data-take style="background:#fff;color:#16181D;border:1px solid #C9CDD4">글 복사</button><span class="note" data-takemsg></span>`;
+    $('#out').appendChild(box); box.querySelector('[data-take]').onclick = async () => { const m = box.querySelector('[data-takemsg]'); try { await navigator.clipboard.writeText(msg); m.textContent = ' 복사했어요'; } catch (e) { const r = document.createRange(); r.selectNodeContents(box.querySelector('.takecode')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); m.textContent = ' 글을 길게 눌러 복사해요'; } };
+  }
+  LAST.minU = minU; LAST.minOk = minOk;
+  if (window.__liteLog) { window.__liteLog('result', inp.grade, inp.track); const cb = $('#out').querySelector('a.btn.y'); if (cb) cb.addEventListener('click', () => window.__liteLog('consult', inp.grade, inp.track)); }
+  $('#out').querySelectorAll('[data-more]').forEach(b => b.onclick = () => more(b));
+  $('#say').textContent = `결과 · 안정 적정 대학 ${uniN(A)}곳 · 조금 더 올리면 ${uniN(U)}곳${R.mn ? ' · 수능최저 맞는 대학 ' + minU.length + '곳' : ''}`;
+  $('#rT').focus();
+}
+function more(b) {
+  const k = b.dataset.more, n = +b.dataset.n, ul = $('#out').querySelector(`ul[data-g="${k}"]`);
+  const src = k === 'min' ? LAST.minU : LAST.g[k], m = Math.min(src.length, n + STEP);
+  ul.insertAdjacentHTML('beforeend', src.slice(n, m).map(x => k === 'min' ? `<li tabindex="-1"><span class="pill p적정">충족</span><span class="nm"><b>${esc(x)}</b><span>${esc(cut(LAST.minOk.filter(y => y.r[0] === x).map(y => y.r[3]).join(' · '), 40))}</span></span><span class="gap"></span></li>` : liRow(x)).join(''));
+  const first = ul.children[n]; if (m >= src.length) b.remove(); else { b.dataset.n = m; b.textContent = `더 보기 (${Math.min(src.length - m, STEP)}${k === 'min' ? '곳' : '개'} 더 · 모두 ${src.length}${k === 'min' ? '곳' : '개'})`; }
+  if (first) first.focus();
+}
+$('#grade').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; GRADE = b.dataset.v; $('#grade').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); if (LAST) render(); });
+['#track', '#mK', '#mM', '#mE', '#mSO', '#mSC', '#mH'].forEach(id => $(id).addEventListener('change', () => { if (LAST) clearOut(true); }));
+$('#avg').addEventListener('input', () => { $('#nineOut').textContent = ''; if (LAST) clearOut(true); });
+$('#go').onclick = render;
+$('#avg').addEventListener('keydown', e => { if (e.key === 'Enter') render(); });
+$('#nineGo').onclick = () => { const v = norm($('#nine').value); if (!/^\d(\.\d{1,2})?$/.test(v) || +v < 1 || +v > 9) { $('#nineOut').textContent = '9등급 평균은 1.00 ~ 9.00 사이 숫자로 넣어요'; return; } const f = L.to5(+v); $('#avg').value = L.f2(f); $('#nineOut').textContent = `9등급 ${L.f2(+v)} → 5등급 약 ${L.f2(f)} (경기 · 부산 교육청 실측 분포로 바꾼 값 · 학교마다 다를 수 있어요)`; if (LAST) clearOut(true); };
+if (CONSULT.academy) $('#acad').textContent = CONSULT.academy;
+function boot(data) {
+  LITE = data; DB.sigma = LITE.sigma; L.P95 = LITE.P95;
+  ROWS = LITE.rows.map(a => ({ u: a[0], d: a[1], t: a[2], c5: a[3], c9: a[4], ref: a[5], i: a[6], med: a[7] }));
+  $('#ver').textContent = '자료 ' + LITE.meta.made + ' · 입결 ' + LITE.meta.rows + '개 학과 · 최저 ' + LITE.meta.min + '개 전형';
+  ['#apply', '#codeBox', '#gateWait'].forEach(s => { $(s).hidden = true; }); $('#inCard').hidden = false;
+}
+if (GATE) { $('#inCard').hidden = true; $('#gateWait').hidden = false; $('#privLead').textContent = '신청한 학생만 써요 · 성적은 이 화면 안에서만 계산하고 서버로 보내거나 저장하지 않아요 · 신청서에는 이름 · 연락처 · 학년 · 계열만 받아요'; window.__liteBoot = boot; $('#privFoot').textContent = '개인정보 · 신청서에는 이름 · 휴대폰 번호 · 학년 · 희망 계열만 받아요(입장 코드 문자 · 상담 연락에만 쓰고 6개월 뒤 지워요) · 성적은 이 화면 안에서만 계산하고 서버로 보내지 않아요 · 사용 기록은 이름 · 성적 없이 학년 · 계열만 남아요.'; }
+else boot(LITE);
+</script>
+<script type="module">
+/* PLAN·T 무료 회원 화면 · PRD108 ③ · PLAN·T 빌드(build.py)가 free/index.html 끝에 붙임
+   PLAN·T에서 가입한 무료 회원(g-휴대폰 계정)만 · 자료는 서버 free/v1(원장이 올림) · 성적은 이 화면 안에서만 계산 · 상담 신청은 운영 도구 온라인 신청으로 */
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+const $ = s => document.querySelector(s);
+const app = initializeApp(GATE.fb), auth = getAuth(app), db = getFirestore(app);
+const isGuest = e => /^g-\d{10,11}@stu\.yeongbal-plant\.app$/.test(e || '');
+const home = '../?m=stu';
+let ME = null;
+$('#privLead').textContent = 'PLAN·T 무료 회원 화면 · 넣은 성적은 이 화면 안에서만 계산하고 서버로 보내거나 저장하지 않아요';
+const kday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+
+onAuthStateChanged(auth, async u => {
+  if (!u || !isGuest(u.email)) { location.replace(home); return; }
+  let m; try { m = await getDoc(doc(db, 'members', u.email)); } catch (e) { $('#gateWait').textContent = '연결이 안 돼요 · 인터넷을 확인하고 새로고침해 주세요'; return; }
+  if (!m.exists() || m.data().kind !== 'guest') { try { await signOut(auth); } catch (e) { } location.replace(home); return; }
+  ME = m.data();
+  const bar = document.createElement('div'); bar.className = 'note'; bar.style.cssText = 'display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 10px';
+  bar.innerHTML = '<span></span><button type="button" id="plOut" style="min-height:36px;padding:4px 12px;background:none;border:1px solid currentColor;border-radius:8px;color:inherit;font:inherit;cursor:pointer">로그아웃</button>';
+  bar.firstChild.textContent = (ME.name || '') + ' · PLAN·T 무료 회원';
+  const main = document.querySelector('main') || document.body; main.insertBefore(bar, main.firstChild);
+  $('#plOut').onclick = async () => { try { await signOut(auth); } catch (e) { } location.replace(home); };
+  try { const d = await getDoc(doc(db, 'free', 'v1')); if (!d.exists()) throw new Error('none'); window.__liteBoot(JSON.parse(d.data().j)); }
+  catch (e) { $('#gateWait').textContent = '무료 화면 자료를 준비 중이에요 · 조금 뒤 다시 열어 주세요'; }
+});
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest ? e.target.closest('[data-plantconsult]') : null; if (!b || !ME || b.disabled) return;
+  b.disabled = true; b.textContent = '보내는 중…';
+  const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  try {
+    await setDoc(doc(db, 'crm/yb/inbox', id), { type: 'consult', name: String(ME.name || '').slice(0, 20), school: '', phone: String(ME.phone || ''), who: '학생', src: 'PLAN·T 무료 화면', via: 'PLAN·T', want: ('상담 신청 · ' + (ME.grade || '') + ' ' + (ME.track || '')).slice(0, 200), note: '', agree: true, d: kday(), at: Date.now(), _at: Date.now() });
+    b.textContent = '신청했어요 · 학원에서 연락드려요';
+  } catch (x) { b.disabled = false; b.textContent = '다시 눌러 주세요'; }
+});
+
+</script>
+</body></html>
