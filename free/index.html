@@ -388,7 +388,7 @@ else boot(LITE);
 /* PLAN·T 무료 회원 화면 · PRD108 ③ · PLAN·T 빌드(build.py)가 free/index.html 끝에 붙임
    PLAN·T에서 가입한 무료 회원(g-휴대폰 계정)만 · 자료는 서버 free/v1(원장이 올림) · 성적은 이 화면 안에서만 계산 · 상담 신청은 운영 도구 온라인 신청으로 */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth, onAuthStateChanged, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getAuth, onAuthStateChanged, signOut, deleteUser, EmailAuthProvider, reauthenticateWithCredential } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const $ = s => document.querySelector(s);
@@ -397,8 +397,9 @@ const isGuest = e => /^g-\d{10,11}@stu\.yeongbal-plant\.app$/.test(e || '');
 const home = '../?m=stu';
 let ME = null, U = null;
 $('#privLead').textContent = 'PLAN·T 무료 회원 화면 · 넣은 성적은 이 화면 안에서만 계산하고 서버로 보내거나 저장하지 않아요';
-$('#privFoot').textContent = '개인정보 · 가입 정보(이름 · 휴대폰 번호 · 학년 · 희망 계열)는 회원 확인과, 연락에 동의한 경우 상담 연락에만 써요 · 맨 위 「탈퇴」를 누르면 바로 지워요 · 성적은 이 화면 안에서만 계산하고 서버로 보내지 않아요.'; /* 신청제 무료판 문구(입장 코드 · 6개월) 대신 (레드팀 고객 5) */
+$('#privFoot').textContent = '개인정보 · 가입 정보(이름 · 휴대폰 번호 · 학년 · 희망 계열)는 회원 확인과, 연락에 동의한 경우 상담 연락에만 써요 · 맨 위 「연락 받지 않기」로 연락을 끄고 「탈퇴」로 바로 지워요 · 성적은 이 화면 안에서만 계산하고 서버로 보내지 않아요.'; /* 신청제 무료판 문구(입장 코드 · 6개월) 대신 (레드팀 고객 5) */
 const GR = { 중2: '예비고1', 중3: '예비고1', 고1: '고1', 고2: '고2', 고3: '고2' };
+const T15 = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 15000))]); /* 끊긴 망에서 버튼이 멈추지 않게 (레드팀 12-14) */
 const kday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
 onAuthStateChanged(auth, async u => {
@@ -408,17 +409,26 @@ onAuthStateChanged(auth, async u => {
   ME = m.data(); U = u;
   const bar = document.createElement('div'); bar.className = 'note'; bar.style.cssText = 'display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 10px';
   const bs = 'min-height:36px;padding:4px 12px;background:none;border:1px solid currentColor;border-radius:8px;color:inherit;font:inherit;cursor:pointer';
-  bar.innerHTML = '<span></span><span style="display:flex;gap:6px"><button type="button" id="plBye" style="' + bs + '">탈퇴</button><button type="button" id="plOut" style="' + bs + '">로그아웃</button></span>';
+  bar.innerHTML = '<span></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button type="button" id="plNoCall" style="' + bs + '">연락 받지 않기</button><button type="button" id="plBye" style="' + bs + '">탈퇴</button><button type="button" id="plOut" style="' + bs + '">로그아웃</button></span>';
   bar.firstChild.textContent = (ME.name || '') + ' · PLAN·T 무료 회원';
   const main = document.querySelector('main') || document.body; main.insertBefore(bar, main.firstChild);
+  const say = t => { let n = $('#plSay'); if (!n) { n = document.createElement('div'); n.id = 'plSay'; n.className = 'note'; n.style.margin = '0 0 10px'; bar.after(n); } n.textContent = t; };
+  const gid = U.email.split('@')[0];
   $('#plOut').onclick = async () => { try { await signOut(auth); } catch (e) { } location.replace(home); };
-  $('#plBye').onclick = async () => { /* 탈퇴 · 상담 신청 줄 → 가입 정보 → 로그인 계정 순서로 지움 (레드팀 고객 3 · 보안 7) */
-    if (!confirm('탈퇴할까요? 가입 정보와 상담 신청을 지우고 되돌릴 수 없어요')) return;
-    const b = $('#plBye'); b.disabled = true; b.textContent = '지우는 중…';
-    try { await deleteDoc(doc(db, 'crm/yb/inbox', U.email.split('@')[0])); } catch (e) { }
-    try { await deleteDoc(doc(db, 'members', U.email)); } catch (e) { b.disabled = false; b.textContent = '탈퇴 · 다시 눌러 주세요'; return; }
-    try { await deleteUser(U); } catch (e) { }
-    try { await signOut(auth); } catch (e) { } location.replace(home + '&bye=1'); };
+  $('#plNoCall').onclick = async () => { /* [선택] 연락 동의 거두기 · 내 상담 신청 줄 지움 (레드팀 12-14 · 정보통신망법 50조) */
+    try { await T15(deleteDoc(doc(db, 'crm/yb/inbox', gid))); say('연락 동의를 거뒀어요 · 상담 신청함에서 지웠어요 · 이미 상담이 시작됐다면 영어발전소에 말씀해 주시면 멈춰요'); }
+    catch (e) { say('지우지 못했어요 · 인터넷을 확인하고 다시 눌러 주세요'); } };
+  $('#plBye').onclick = () => { /* 탈퇴 · 비밀번호 한 번 더 → 상담 신청 줄 → 가입 정보 → 로그인 계정 (레드팀 12-13 · 12-14) */
+    say(''); const n = $('#plSay'); n.innerHTML = '탈퇴하면 가입 정보와 상담 신청을 지우고 되돌릴 수 없어요 · 비밀번호를 한 번 더 넣어 주세요 <input id="plPw" type="password" autocomplete="current-password" style="min-height:36px;margin:6px 6px 0 0"><button type="button" id="plByeGo" style="' + bs + '">탈퇴하기</button> <b id="plErr"></b>';
+    $('#plByeGo').onclick = async () => {
+      const g = $('#plByeGo'), pw = $('#plPw').value; if (!pw) return; g.disabled = true; g.textContent = '지우는 중…';
+      const back = t => { g.disabled = false; g.textContent = '탈퇴하기'; $('#plErr').textContent = t; };
+      try { await T15(reauthenticateWithCredential(U, EmailAuthProvider.credential(U.email, pw))); } catch (e) { return back(e && e.message === 'timeout' ? '연결이 안 돼요 · 인터넷을 확인해 주세요' : '비밀번호가 달라요 · 다시 눌러 주세요'); }
+      try { await T15(deleteDoc(doc(db, 'crm/yb/inbox', gid))); } catch (e) { return back('상담 신청을 지우지 못했어요 · 다시 눌러 주세요'); }
+      try { await T15(deleteDoc(doc(db, 'members', U.email))); } catch (e) { return back('가입 정보를 지우지 못했어요 · 다시 눌러 주세요'); }
+      try { await T15(deleteUser(U)); } catch (e) { return back('계정을 지우지 못했어요 · 다시 눌러 주세요'); }
+      try { await signOut(auth); } catch (e) { } location.replace(home + '&bye=1'); };
+  };
   try { const d = await getDoc(doc(db, 'free', 'v1')); if (!d.exists()) throw new Error('none'); window.__liteBoot(JSON.parse(d.data().j)); const g = document.querySelector('#grade [data-v="' + (GR[ME.grade] || '') + '"]'); if (g) g.click(); } /* 가입 학년에 맞춰 학년 칸을 미리 고름 (사용성 12-13) */
   catch (e) { $('#gateWait').textContent = '무료 화면 자료를 준비 중이에요 · 조금 뒤 다시 열어 주세요'; }
 });
@@ -428,9 +438,9 @@ document.addEventListener('click', async e => {
   b.disabled = true; b.textContent = '보내는 중…';
   const id = U.email.split('@')[0]; /* 한 사람 한 줄 · 탈퇴할 때 본인이 지움 */
   try {
-    await setDoc(doc(db, 'crm/yb/inbox', id), { type: 'consult', name: String(ME.name || '').slice(0, 20), school: '', phone: String(ME.phone || ''), who: '학생', src: 'PLAN·T 무료 화면', via: 'PLAN·T', want: ('상담 신청 · ' + (ME.grade || '') + ' ' + (ME.track || '')).slice(0, 200), note: '상담 신청 버튼으로 연락 동의 · 휴대폰 번호 확인 전', agree: true, d: kday(), at: Date.now(), _at: Date.now() });
-    b.textContent = '신청했어요 · 학원에서 연락드려요';
-  } catch (x) { b.textContent = '이미 신청했어요 · 학원에서 연락드려요'; } /* 같은 번호 줄이 있으면 서버가 덮어쓰기를 막음 */
+    await T15(setDoc(doc(db, 'crm/yb/inbox', id), { type: 'consult', name: String(ME.name || '').slice(0, 20), school: '', phone: String(ME.phone || ''), who: '학생', src: 'PLAN·T 무료 화면', via: 'PLAN·T', want: ('상담 신청 · ' + (ME.grade || '') + ' ' + (ME.track || '')).slice(0, 200), note: '상담 신청 버튼으로 연락 동의 · 휴대폰 번호 확인 전', agree: true, d: kday(), at: Date.now(), _at: Date.now() }));
+    b.textContent = '신청했어요 · 영어발전소에서 전화드려요';
+  } catch (x) { if (x && x.code === 'permission-denied') b.textContent = '이미 신청했어요 · 영어발전소에서 전화드려요'; else { b.disabled = false; b.textContent = '보내지 못했어요 · 다시 눌러 주세요'; } } /* 같은 번호 줄이 있으면 서버가 덮어쓰기를 막음 · 그 밖의 오류는 다시 (레드팀 12-14) */
 });
 
 </script>
