@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 아이 상담 요약</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#16181D;--ink:#16181D;--sub:#454B57;--line:#E4E6EA;--bg:#F4F5F7}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.brand{font-weight:900;color:var(--navy);font-size:15px}.who{font-size:14px;color:var(--sub);text-align:right}
+h1{font-size:22px;margin:0 0 4px;color:var(--navy)}
+.small{font-size:14px;color:var(--sub)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.rp-sec{display:none}
+.rp-s{font-size:14px;color:var(--sub)}
+.rp-sum{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 8px;margin:10px 0}
+.rp-sum-h{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.rp-sum-h b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-size:13px;margin-right:6px}
+.rp-sum-t{font-size:16px;line-height:1.6;margin-bottom:6px}
+.rp-sum svg{width:100%;height:auto;display:block}
+.gloss{font-size:14px;color:var(--sub)}.gloss b{color:var(--ink)}
+</style></head>
+<body>
+<div class="wrap">
+  <header><div class="brand" id="acad">PLAN·T</div><div class="who" id="who"></div></header>
+  <main id="view"></main>
+</div>
+<script>
+/* =========================================================
+   사전 입력지 공통 (입력지 페이지 · PLAN·T 둘 다 씀)
+   - 카톡 경로 · 학생 답은 서버에 저장하지 않음 · 학원 공개 열쇠로 암호화한 「입력 코드」로 카톡 전송 · 학생 앱 안(m=app)은 코드 없이 학생 앱 저장(학생 열쇠로 잠가 학원에 올림)으로 감
+   - 암호화 · ECDH P-256 (학생 쪽 일회용 열쇠) + AES-GCM 256 · 학원 비밀 열쇠는 PLAN·T 암호화 저장소 안에만
+   - 코드 모양 · IK2.<학생 공개 열쇠>.<iv>.<암호문> (모두 base64url) · 옛 PLANT1. 코드도 계속 읽음 · 끊는 날은 정하지 않음 (PD 사용성 막음 · 학부모 카톡에 프로그램 이름이 나가던 것 · 2026-11-07)
+   ========================================================= */
+const IK = (() => {
+  const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+  const EC = { name: 'ECDH', namedCurve: 'P-256' };
+  // 새 판(IK2)은 머리 글자를 추가 인증 값으로 같이 묶음 · 머리를 바꿔치기하면 풀리지 않음 · 옛 판(PLANT1)도 날짜 조건 없이 계속 풂 · 옛 판에는 「누가 쓰나요」가 없어 쓴 사람은 모름 (백엔드 7-1 · 레드2)
+  const AAD2 = new TextEncoder().encode('IK2');
+  const CODE_RE = /(?:^|[^A-Za-z0-9_-])(IK2|PLANT1)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)/;
+  async function zip(str) { const bytes = new TextEncoder().encode(str); if (typeof CompressionStream === 'undefined') return { z: 0, bytes }; const cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw')); return { z: 1, bytes: new Uint8Array(await new Response(cs).arrayBuffer()) }; }
+  async function unzip(z, bytes) { if (!z) return new TextDecoder().decode(bytes); const ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return new TextDecoder().decode(await new Response(ds).arrayBuffer()); }
+  async function genKeys() { const kp = await crypto.subtle.generateKey(EC, true, ['deriveKey']); return { pub: b64u(await crypto.subtle.exportKey('raw', kp.publicKey)), priv: await crypto.subtle.exportKey('jwk', kp.privateKey) }; }
+  async function aesFrom(priv, pub) { return crypto.subtle.deriveKey({ name: 'ECDH', public: pub }, priv, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+  async function encrypt(pubB64, obj) {
+    const acad = await crypto.subtle.importKey('raw', unb64u(pubB64), EC, false, []);
+    const eph = await crypto.subtle.generateKey(EC, true, ['deriveKey']); const key = await aesFrom(eph.privateKey, acad);
+    const { z, bytes } = await zip(JSON.stringify(obj)); const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: AAD2 }, key, new Uint8Array([z, ...bytes]));
+    return 'IK2.' + b64u(await crypto.subtle.exportKey('raw', eph.publicKey)) + '.' + b64u(iv) + '.' + b64u(ct);
+  }
+  async function decrypt(privJwk, code) {
+    const m = String(code).match(CODE_RE); if (!m) throw new Error('코드 모양이 아니에요'); const v2 = m[1] === 'IK2'; m.splice(1, 1);
+    const priv = await crypto.subtle.importKey('jwk', privJwk, EC, false, ['deriveKey']); const eph = await crypto.subtle.importKey('raw', unb64u(m[1]), EC, false, []);
+    const key = await aesFrom(priv, eph); const pt = new Uint8Array(await crypto.subtle.decrypt(v2 ? { name: 'AES-GCM', iv: unb64u(m[2]), additionalData: AAD2 } : { name: 'AES-GCM', iv: unb64u(m[2]) }, key, unb64u(m[3])));
+    return JSON.parse(await unzip(pt[0], pt.slice(1)));
+  }
+  // 대화방 글 전체를 붙여 넣어도 코드만 골라냄
+  const findCodes = text => [...new Set(String(text).match(/(?:IK2|PLANT1)\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g) || [])]; /* 링크 · 글에 같은 코드 → 한 번 (요청 45) */
+  const GRADES = ['초1', '초2', '초3', '초4', '초5', '초6', '중1', '중2', '중3', '고1', '고2', '고3'];
+  const TRACKS = ['인문', '사회', '교육', '자연', '공학', '의약', '예체능'];
+  const TRACK_HINT = { 인문: '국문 · 영문 · 사학 · 철학', 사회: '경영 · 경제 · 행정 · 법 · 미디어', 교육: '교대 · 사범대', 자연: '수학 · 물리 · 화학 · 생명', 공학: '컴퓨터 · 기계 · 전자 · 건축', 의약: '의대 · 약대 · 간호 · 보건', 예체능: '미술 · 음악 · 체육 · 디자인' };
+  // 학생 폰 계획 링크 · 무작위 열쇠로 잠가 링크 # 뒤에 같이 실음 (# 뒤는 서버로 가지 않음 · 링크를 받은 학생만 엶)
+  async function seal(obj) { const raw = crypto.getRandomValues(new Uint8Array(16)); const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']); const iv = crypto.getRandomValues(new Uint8Array(12)); const { z, bytes } = await zip(JSON.stringify(obj)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new Uint8Array([z, ...bytes])); return { k: b64u(raw), d: b64u(iv) + '.' + b64u(ct) }; }
+  async function unseal(k, d) { const [iv, ct] = d.split('.'); const key = await crypto.subtle.importKey('raw', unb64u(k), 'AES-GCM', false, ['decrypt']); const pt = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(iv) }, key, unb64u(ct))); return JSON.parse(await unzip(pt[0], pt.slice(1))); }
+  return { genKeys, encrypt, decrypt, findCodes, seal, unseal, GRADES, TRACKS, TRACK_HINT, b64u, unb64u };
+})();
+
+(async () => {
+  const $ = s => document.querySelector(s); const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  addEventListener('hashchange', () => location.reload());
+  const H = new URLSearchParams(window.__H || location.hash.slice(1)); let P = null;
+  try { P = await IK.unseal(H.get('s'), H.get('p')); } catch (e) { P = null; }
+  if (!P || !P.h) { $('#view').innerHTML = '<h1>링크를 다시 확인해 주세요</h1><p class="small">학원에서 받은 링크나 파일을 그대로 열어 주세요.</p>'; return; }
+  // 받은 그림 · 글만 보여 줌 (스크립트 · 이벤트 속성은 지움)
+  const tpl = document.createElement('template'); tpl.innerHTML = String(P.h);
+  tpl.content.querySelectorAll('script,iframe,object,embed,foreignObject,link,meta,style,form,input,button').forEach(e => e.remove());
+  tpl.content.querySelectorAll('*').forEach(e => [...e.attributes].forEach(a => { if (/^on/i.test(a.name) || (/href$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) e.removeAttribute(a.name); }));
+  if (P.a) { $('#acad').textContent = P.a; document.title = P.a + ' · 상담 요약'; }
+  $('#who').innerHTML = `<b>${esc(P.n)}</b>${P.g ? ' · ' + esc(P.g) : ''}<br>${esc(P.d || '')} 상담`;
+  $('#view').innerHTML = `<h1>한눈에 보는 우리 아이</h1><div class="small">선생님이 상담 때 같이 본 내용이에요 · 판정은 지금 위치를 보여 줄 뿐 합격을 예측하지 않아요</div><div id="sum"></div>
+    <div class="card gloss"><b>말 풀이</b><br>70%컷 · 그 학과에 최종 등록한 학생을 성적순으로 세웠을 때 10명 중 7번째쯤 성적 (대학어디가 2026학년도 공개 자료)<br>수능 최저 · 수시에 붙으려면 수능에서 넘어야 하는 등급 · 넘어도 합격을 뜻하지 않아요<br>여유 있음 · 비슷함 · 조금 더 · 더 올리기 · 거리 있음 · 내 내신과 컷의 차이</div>
+    <div class="card small">자세한 표는 학원에서 받은 리포트(PDF)에 있어요 · 궁금한 점은 선생님께 물어봐 주세요 · 이 파일이 있으면 누구나 열 수 있어요 · 다른 분께 전달하지 말아 주세요</div>`;
+  $('#sum').appendChild(tpl.content);
+})();
+</script>
+</body></html>
