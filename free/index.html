@@ -141,6 +141,7 @@ const CONSULT = {"plant": true, "academy": ""};
 const GATE = {"plant": true, "fb": {"apiKey": "AIzaSyBKEazd3bS0xe3kf22wvOmKoU6jHmtkZPk", "authDomain": "yeongbal-plant.firebaseapp.com", "projectId": "yeongbal-plant", "storageBucket": "yeongbal-plant.firebasestorage.app", "messagingSenderId": "1039637490828", "appId": "1:1039637490828:web:4e5b06004f7352a40a5fa9"}}; /* 신청제 빌드만 · Firebase 웹 설정 (공개해도 되는 값) */
 const DB = {}, L = {}; /* 자료가 오면 boot()가 채움 · 계산 코드는 부를 때 읽음 */
 /* ---- app.html @lite judge (그대로) ---- */
+L.f2d = x => x == null ? '—' : (Math.floor(Math.round(x * 1e6) / 1e4 + 1e-9) / 100).toFixed(2); /* 「○○ 이내」 필요 평균은 내림 · 1.233을 1.24로 올리면 그 평균으로는 못 닿음 (PRD148 고침 8) */
 L.f2 = x => x == null ? '—' : (Math.round(Math.round(x * 1e6) / 1e4 + 1e-9) / 100).toFixed(2); // 셋째 자리 반올림 표시
 L.f1 = x => x == null || isNaN(x) ? '—' : (Math.round(Math.round(x * 1e6) / 1e5 + 1e-9) / 10).toFixed(1); // 둘째 자리 반올림 표시 · L.f2 와 같은 방식 (요청 51 · toFixed 는 4.35 → 4.3 처럼 5에서 안 올리는 때가 있음)
 // σ(5) 맨 위 구간 0.043 = σ(9) 0.057 × 기울기 0.75 · 기울기를 1.42부터 잼(1.00~1.42는 5등급 1.000으로 눌려 폭이 0이라 빼고 계산) · 판정로직 산출근거 「표준편차_5등급」 첫 줄
