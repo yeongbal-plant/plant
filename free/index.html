@@ -276,6 +276,8 @@ const JVKW = Object.fromEntries(Object.entries(MINKW).map(([k, v]) => [k, v.conc
 function minFit(s, r) { if (!s.track) return true; const t = r[3] || ''; let c = minFit.c || (minFit.c = new Map()); let hit = c.get(t); if (!hit) { hit = Object.keys(MINKW).filter(k => MINKW[k].some(w => t.includes(w))); c.set(t, hit); } return !hit.length || hit.includes(s.track); } /* 모집단위 글자별 계열 찾기를 한 번만 (요청 28 · 화면 한 번에 수십 번 불림) */
 
 /* ---- app.html @lite to5 (그대로) ---- */
+/* 컷 옆 한 줄 표시 · 대학 찾기 · 판정 표 같이 씀 · 2026만 튀어 앞 해 값으로 바꾼 줄(y3x · PRD167) · 교과 일부 과목만 반영하는 전형(DB.part · PRD169) */
+L.cutNote = function (r) { if (!r) return ''; if (r.y3x) return r.y3x.slice(3).join(' · ') + '학년도 값 · 2026 뺌'; const p = (DB.part || []).find(p => r[0] === p[0] && String(r[4]).includes(p[1]) && (!p[3] || r[2] === p[3]) && !(p[4] && new RegExp(p[4]).test(r[1]))); return p ? p[2] + ' · 전 과목 평균과 다름' : ''; };
 L.to5 = function (v) { if (v == null) return null; const P = L.P95; if (v <= P[1][0]) return 1; for (let i = 1; i < P.length; i++) if (v <= P[i][0]) { const [a, x] = P[i - 1], [b, y] = P[i]; return Math.round((x + (y - x) * (v - a) / (b - a)) * 1000) / 1000; } return 5; };
 
 /* ---- app.html @lite to9 (그대로) ---- */
